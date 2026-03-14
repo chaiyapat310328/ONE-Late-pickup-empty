@@ -1,0 +1,5 @@
+{
+  "name": "Last pickup empty container",
+  "description": "A customer service interface for checking shipping container cut-off times via booking number.",
+  "requestFramePermissions": []
+}

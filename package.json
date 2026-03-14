@@ -1,0 +1,18 @@
+{
+  "name": "shipping-cutoff-checker",
+  "version": "1.0.0",
+  "description": "แอปพลิเคชันตรวจสอบเวลา Cut-off สำหรับการลากตู้เปล่า",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'Open index.html in your browser'",
+    "build": "echo 'No build needed - standalone HTML'"
+  },
+  "keywords": [
+    "shipping",
+    "logistics",
+    "cutoff",
+    "container"
+  ],
+  "author": "",
+  "license": "MIT"
+}
