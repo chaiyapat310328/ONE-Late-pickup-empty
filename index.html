@@ -209,7 +209,7 @@
         const Input = ({ label, icon: IconComponent, error, className, ...props }) => {
             return (
                 <div className="w-full">
-                    <label className="block text-sm font-medium text-slate-700 mb-1">
+                    <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                         {label}
                     </label>
                     <div className="relative">
@@ -220,12 +220,12 @@
                         )}
                         <input
                             className={`
-                w-full bg-white border text-sm rounded-lg block p-2.5 
+                w-full bg-white border text-sm rounded-xl block p-3 
                 ${IconComponent ? 'pl-10' : 'pl-3'}
                 ${error
                                     ? 'border-red-500 text-red-900 placeholder-red-300 focus:ring-red-500 focus:border-red-500'
-                                    : 'border-slate-300 text-slate-900 focus:ring-blue-500 focus:border-blue-500'}
-                transition-colors duration-200
+                                    : 'border-slate-300 text-slate-900 focus:ring-[#E4007F] focus:border-[#E4007F]'}
+                transition-all duration-200 shadow-sm
                 ${className || ''}
               `}
                             {...props}
@@ -247,8 +247,8 @@
                             <div className="w-16 h-16 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mb-4">
                                 <AlertCircle size={32} />
                             </div>
-                            <h3 className="text-xl font-bold text-orange-800 mb-2">ไม่พบข้อมูล</h3>
-                            <p className="text-slate-600">
+                            <h3 className="text-xl font-bold text-orange-800 mb-2">ไม่พบข้อมูลในระบบ ONE Thailand</h3>
+                            <p className="text-slate-600 text-sm">
                                 ขออภัยครับ ไม่พบข้อมูลเรือหรือเที่ยวเรือที่คุณระบุในฐานข้อมูล <br />
                                 กรุณาตรวจสอบชื่อเรือและเที่ยวเรือใหม่อีกครั้งนะครับ
                             </p>
@@ -266,7 +266,7 @@
                             </div>
                             <button
                                 onClick={onReset}
-                                className="mt-6 w-full py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-orange-600 hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors"
+                                className="mt-6 w-full py-3 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white bg-[#E4007F] hover:bg-[#C70067] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E4007F] transition-all"
                             >
                                 ตรวจสอบรายการใหม่
                             </button>
@@ -284,7 +284,7 @@
                             <p className="text-sm text-red-600 mt-2">โปรดลองใหม่อีกครั้งในภายหลัง</p>
                         </div>
                         <div className="p-4">
-                            <button onClick={onReset} className="w-full py-2 px-4 bg-slate-800 text-white rounded-lg hover:bg-slate-900">
+                            <button onClick={onReset} className="w-full py-2.5 px-4 bg-slate-800 text-white rounded-xl hover:bg-slate-900 font-semibold">
                                 กลับหน้าหลัก
                             </button>
                         </div>
@@ -302,21 +302,21 @@
 
             return (
                 <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 max-w-lg w-full mx-auto animate-fade-in-up">
-                    <div className={`p-6 flex flex-col items-center text-center ${isApproved ? 'bg-green-50' : 'bg-red-50'}`}>
-                        <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${isApproved ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'}`}>
+                    <div className={`p-6 flex flex-col items-center text-center ${isApproved ? 'bg-emerald-50' : 'bg-rose-50'}`}>
+                        <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 ${isApproved ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}`}>
                             <IconComponent size={32} />
                         </div>
-                        <h3 className={`text-2xl font-bold mb-2 ${isApproved ? 'text-green-800' : 'text-red-800'}`}>
+                        <h3 className={`text-2xl font-extrabold mb-2 ${isApproved ? 'text-emerald-800' : 'text-rose-800'}`}>
                             {headerText}
                         </h3>
-                        <p className="text-slate-600 leading-relaxed">
+                        <p className="text-slate-600 text-sm leading-relaxed">
                             {message}
                         </p>
                     </div>
 
                     <div className="p-6 bg-white">
-                        <h4 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4 border-b border-slate-100 pb-2">
-                            รายละเอียดคำขอ
+                        <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 border-b border-slate-100 pb-2">
+                            รายละเอียดคำขอ (ONE Thailand)
                         </h4>
 
                         <dl className="grid grid-cols-1 gap-y-4 text-sm">
@@ -325,7 +325,7 @@
                                     <ClipboardList size={16} className="mr-2" />
                                     เลขที่ Booking
                                 </div>
-                                <div className="w-2/3 font-semibold text-slate-900 break-all">{requestData.booking_number}</div>
+                                <div className="w-2/3 font-bold text-slate-900 break-all">{requestData.booking_number}</div>
                             </div>
 
                             <div className="flex items-start">
@@ -333,7 +333,7 @@
                                     <Anchor size={16} className="mr-2" />
                                     ชื่อเรือ / เที่ยวเรือ
                                 </div>
-                                <div className="w-2/3 font-semibold text-slate-900">
+                                <div className="w-2/3 font-bold text-slate-900">
                                     {requestData.vessel_name} <span className="text-slate-400 mx-1">/</span> {requestData.voyage}
                                 </div>
                             </div>
@@ -343,26 +343,26 @@
                                     <Clock size={16} className="mr-2" />
                                     เวลาที่ต้องการลากตู้
                                 </div>
-                                <div className="w-2/3 font-semibold text-slate-900">
+                                <div className="w-2/3 font-bold text-slate-900">
                                     {requestData.request_datetime}
                                 </div>
                             </div>
 
-                            <div className="flex items-start p-3 rounded-lg bg-slate-50 border border-slate-100">
-                                <div className="flex items-center w-1/3 text-slate-600 font-medium">
+                            <div className="flex items-start p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+                                <div className="flex items-center w-1/3 text-slate-600 font-semibold">
                                     เวลา Cut-off
                                 </div>
-                                <div className={`w-2/3 font-bold ${isApproved ? 'text-green-600' : 'text-red-600'}`}>
+                                <div className={`w-2/3 font-extrabold ${isApproved ? 'text-emerald-600' : 'text-rose-600'}`}>
                                     {displayCutoff || '-'}
                                 </div>
                             </div>
 
                             {apiResponse.ai_reply && (
-                                <div className="mt-4 p-4 rounded-xl bg-blue-50/60 border border-blue-100 text-left">
-                                    <div className="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-2 flex items-center">
+                                <div className="mt-4 p-4 rounded-xl bg-pink-50/60 border border-pink-200 text-left">
+                                    <div className="text-xs font-bold text-[#E4007F] uppercase tracking-wider mb-2 flex items-center">
                                         <Mail size={14} className="mr-1.5" /> ร่างอีเมลตอบกลับ (โดย Gemini AI)
                                     </div>
-                                    <div className="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-sans bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                                    <div className="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-sans bg-white p-3.5 rounded-xl border border-pink-100 shadow-sm">
                                         {apiResponse.ai_reply}
                                     </div>
                                 </div>
@@ -371,10 +371,10 @@
 
                         <button
                             onClick={onReset}
-                            className={`mt-8 w-full py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]
+                            className={`mt-8 w-full py-3.5 px-4 border border-transparent rounded-xl shadow-md text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]
                   ${isApproved
-                                    ? 'bg-green-600 hover:bg-green-700 focus:ring-green-500'
-                                    : 'bg-red-600 hover:bg-red-700 focus:ring-red-500'}
+                                    ? 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500'
+                                    : 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-500'}
                 `}
                         >
                             ทำรายการอื่นต่อ
@@ -488,23 +488,25 @@
             };
 
             return (
-                <div className="min-h-screen bg-slate-50 py-8 px-4 sm:px-6 lg:px-8 font-sans text-slate-800">
+                <div className="min-h-screen bg-slate-100 py-10 px-4 sm:px-6 lg:px-8 font-sans text-slate-800">
+                    {/* Brand Banner Header */}
                     <div className="max-w-3xl mx-auto mb-8 text-center">
-                        <div className="inline-flex items-center justify-center p-3 bg-blue-600 rounded-2xl shadow-lg mb-4">
-                            <Ship className="text-white h-8 w-8" />
+                        <div className="inline-flex items-center justify-center px-4 py-2 bg-[#E4007F] text-white rounded-full shadow-lg shadow-pink-500/20 mb-4 text-xs font-bold uppercase tracking-widest">
+                            <Ship size={16} className="mr-2" /> Ocean Network Express (Thailand)
                         </div>
-                        <h1 className="text-3xl font-bold text-slate-900 mb-2">บริการตรวจสอบ Cut-off Time ลากตู้เปล่า</h1>
-                        <p className="text-slate-600 text-lg">
-                            สวัสดีครับ! ผมคือผู้ช่วยตรวจสอบข้อมูลเรือและเวลาลากตู้เปล่า <br className="hidden sm:inline" />
-                            กรุณากรอกข้อมูลด้านล่างเพื่อให้ผมตรวจสอบสถานะให้นะครับ
+                        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2 tracking-tight">
+                            บริการตรวจสอบ Cut-off Time ลากตู้เปล่า
+                        </h1>
+                        <p className="text-slate-600 text-base sm:text-lg">
+                            ระบบตรวจสอบกำหนดเวลาคืนตู้และร่างอีเมลตอบกลับอัตโนมัติ สำหรับ ONE Thailand
                         </p>
                     </div>
 
                     <div className="max-w-3xl mx-auto">
                         {status === 'LOADING' && (
                             <div className="flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-sm border border-slate-100">
-                                <Loader2 className="h-12 w-12 text-blue-600 animate-spin mb-4" />
-                                <p className="text-lg font-medium text-slate-700">กำลังตรวจสอบข้อมูลกับระบบ...</p>
+                                <Loader2 className="h-12 w-12 text-[#E4007F] animate-spin mb-4" />
+                                <p className="text-lg font-bold text-slate-700">กำลังตรวจสอบข้อมูลกับฐานข้อมูล ONE Thailand...</p>
                                 <p className="text-sm text-slate-500">กรุณารอสักครู่นะครับ</p>
                             </div>
                         )}
@@ -522,11 +524,14 @@
 
                         {(status === 'IDLE' || status === 'ERROR') && (
                             <form onSubmit={handleSubmit} className="bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-100">
-                                <div className="bg-slate-800 px-6 py-4">
-                                    <h2 className="text-white font-semibold flex items-center">
-                                        <span className="w-2 h-6 bg-blue-500 rounded-full mr-3"></span>
-                                        แบบฟอร์มขอตรวจสอบข้อมูล
+                                <div className="bg-[#1E1B2E] px-6 py-4 flex items-center justify-between border-b border-pink-500/20">
+                                    <h2 className="text-white font-semibold flex items-center text-base">
+                                        <span className="w-2.5 h-6 bg-[#E4007F] rounded-full mr-3 shadow-sm shadow-pink-500"></span>
+                                        แบบฟอร์มขอตรวจสอบข้อมูล (ONE Thailand)
                                     </h2>
+                                    <span className="text-xs text-pink-400 font-mono bg-pink-950/60 px-2.5 py-1 rounded-full border border-pink-800/40">
+                                        Late Pickup Request
+                                    </span>
                                 </div>
 
                                 <div className="p-6 space-y-6">
@@ -534,12 +539,12 @@
                                         <Input
                                             label="Booking Number"
                                             name="booking_number"
-                                            placeholder="เช่น ABCDEF123456"
+                                            placeholder="เช่น ONE123456789"
                                             value={formData.booking_number}
                                             onChange={handleChange}
                                             error={errors.booking_number}
                                             icon={ClipboardList}
-                                            maxLength={12}
+                                            maxLength={30}
                                         />
                                         <Input
                                             label="ชื่อผู้ติดต่อ"
@@ -614,17 +619,17 @@
                                 <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end">
                                     <button
                                         type="submit"
-                                        className="w-full sm:w-auto inline-flex justify-center items-center py-3 px-8 border border-transparent shadow-md text-base font-medium rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98]"
+                                        className="w-full sm:w-auto inline-flex justify-center items-center py-3.5 px-8 border border-transparent shadow-lg text-base font-bold rounded-xl text-white bg-[#E4007F] hover:bg-[#C70067] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#E4007F] transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] shadow-pink-500/30"
                                     >
-                                        ตรวจสอบข้อมูล
+                                        ตรวจสอบข้อมูล Cut-off Time
                                     </button>
                                 </div>
                             </form>
                         )}
                     </div>
 
-                    <footer className="mt-12 text-center text-slate-400 text-sm">
-                        <p>© {new Date().getFullYear()} Shipping Logistics Assistant. All rights reserved.</p>
+                    <footer className="mt-12 text-center text-slate-400 text-xs">
+                        <p>© {new Date().getFullYear()} Ocean Network Express (Thailand) Ltd. All rights reserved.</p>
                     </footer>
                 </div>
             );
