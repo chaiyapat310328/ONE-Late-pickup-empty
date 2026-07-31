@@ -336,6 +336,17 @@
                                     {displayCutoff || '-'}
                                 </div>
                             </div>
+
+                            {apiResponse.ai_reply && (
+                                <div className="mt-4 p-4 rounded-xl bg-blue-50/60 border border-blue-100 text-left">
+                                    <div className="text-xs font-semibold text-blue-700 uppercase tracking-wider mb-2 flex items-center">
+                                        <Mail size={14} className="mr-1.5" /> ร่างอีเมลตอบกลับ (โดย Gemini AI)
+                                    </div>
+                                    <div className="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-sans bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                                        {apiResponse.ai_reply}
+                                    </div>
+                                </div>
+                            )}
                         </dl>
 
                         <button
