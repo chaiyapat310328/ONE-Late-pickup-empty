@@ -40,14 +40,12 @@ const App = () => {
     const newErrors = {};
     let isValid = true;
 
-    // 1. Booking Number: 12 chars (6 letters + 6 digits)
-    // Regex: ^[A-Za-z]{6}[0-9]{6}$
-    const bookingRegex = /^[A-Za-z0-9]{12}$/;
+    const bookingRegex = /^[A-Za-z0-9\s\/\-]{3,30}$/;
     if (!formData.booking_number) {
       newErrors.booking_number = 'กรุณากรอก Booking Number';
       isValid = false;
     } else if (!bookingRegex.test(formData.booking_number)) {
-      newErrors.booking_number = 'รูปแบบไม่ถูกต้อง (ต้องเป็นตัวอักษรหรือตัวเลข 12 หลัก)';
+      newErrors.booking_number = 'รูปแบบไม่ถูกต้อง (รองรับตัวอักษร ตัวเลข หรือเครื่องหมาย -)';
       isValid = false;
     }
 
