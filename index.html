@@ -9,12 +9,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Load React and ReactDOM as globals -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Load React, ReactDOM, and Babel with CDNJS fallback for corporate networks -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js" crossorigin="anonymous"></script>
 
-    <!-- Babel Standalone for in-browser JSX compilation -->
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script>
+        // Global error handler for blocked CDN scripts
+        window.addEventListener('error', function(e) {
+            var root = document.getElementById('root');
+            if (root && (!window.React || !window.ReactDOM)) {
+                root.innerHTML = `
+                    <div style="font-family: 'Sarabun', sans-serif; padding: 40px; text-align: center; max-w: 500px; margin: 50px auto;">
+                        <h2 style="color: #dc2626; font-size: 20px; font-weight: bold; margin-bottom: 12px;">⚠️ ไม่สามารถโหลดไฟล์ระบบได้</h2>
+                        <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
+                            เครือข่ายความปลอดภัยขององค์กร (เช่น Menlo Security/Firewall) กำลังบล็อกการโหลด Script จาก CDN ภายนอก
+                        </p>
+                        <div style="background: #f3f4f6; padding: 16px; border-radius: 12px; text-align: left; font-size: 14px; color: #1f2937;">
+                            <strong>💡 วิธีแก้ไข:</strong><br/>
+                            1. เปิดใช้งานผ่านเครื่องตนเองที่ <a href="http://localhost:3000" style="color: #2563eb; font-weight: bold;">http://localhost:3000</a><br/>
+                            2. หรือเปิดใช้งานผ่านเครือข่ายอินเทอร์เน็ตมือถือ (4G/5G)
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
 
     <style>
         body {
