@@ -295,7 +295,9 @@
             const isApproved = status === 'Approved';
             const IconComponent = isApproved ? CheckCircle : XCircle;
             const headerText = isApproved ? 'อนุมัติ (Approved)' : 'ไม่อนุมัติ (Rejected)';
-            const displayCutoff = cutoff_datetime ? cutoff_datetime.replace('T', ' ') : '';
+            const rawCutoff = cutoff_datetime ? cutoff_datetime.replace('T', ' ') : '';
+            const displayCutoff = rawCutoff ? (rawCutoff.endsWith('hrs') ? rawCutoff : `${rawCutoff}hrs`) : '';
+            const requestTimeDisplay = requestData.request_datetime ? (requestData.request_datetime.endsWith('hrs') ? requestData.request_datetime : `${requestData.request_datetime}hrs`) : '';
             const message = isApproved
                 ? 'ยินดีด้วยครับ! คำขอของคุณได้รับการอนุมัติ ท่านสามารถลากตู้เปล่าตามเวลาที่แจ้งได้เลยครับ'
                 : `ขออภัยครับ คำขอของคุณถูกปฏิเสธเนื่องจากเวลาที่ท่านขอ เกินกำหนด Cut-off Time (${displayCutoff})`;
@@ -344,7 +346,7 @@
                                     เวลาที่ต้องการลากตู้
                                 </div>
                                 <div className="w-2/3 font-bold text-slate-900">
-                                    {requestData.request_datetime}
+                                    {requestTimeDisplay}
                                 </div>
                             </div>
 
@@ -618,7 +620,7 @@
                                             min={new Date().toISOString().slice(0, 10)}
                                         />
                                         <Input
-                                            label="เวลาที่ต้องการลากตู้เปล่า (ระบบ 24 ชั่วโมง)"
+                                            label="เวลาที่ต้องการลากตู้เปล่า (เช่น 11:59hrs)"
                                             name="request_time"
                                             type="time"
                                             step="60"
@@ -629,7 +631,7 @@
                                         />
                                     </div>
                                     <p className="text-xs text-slate-400 mt-1 ml-1">
-                                        * กรุณาระบุเวลาในรูปแบบ 24 ชั่วโมง (เช่น 17:30 หรือ 20:00)
+                                        * กรุณาระบุเวลาในรูปแบบ 24 ชั่วโมง (ระบบจะจัดรูปแบบเป็น เช่น 11:59hrs หรือ 17:00hrs)
                                     </p>
                                 </div>
 
